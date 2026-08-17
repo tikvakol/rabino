@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zejut Vejesed — Campaña de apoyo para Aryeh Nathan. Tzedaka: trasplante de médula ósea.">
+    <title>Zejut Vejesed — Aryeh Nathan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { inter: ['Inter','sans-serif'], playfair: ['Playfair Display','serif'] },
+                    colors: {
+                        gold: { 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#d4a017',600:'#b8860b',700:'#92690a',800:'#6b4f08',900:'#453505' },
+                        navy: { 50:'#eef2ff',100:'#dde4ff',200:'#b3c2ff',300:'#7a91ff',400:'#4a66f5',500:'#2a3fb5',600:'#1e2d8a',700:'#152060',800:'#0d1540',900:'#080c28',950:'#04061a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-padding-top: 80px; }
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; margin: 0; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+
+        /* ── Animations ── */
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes scaleIn { from { opacity:0; transform:scale(0.85); } to { opacity:1; transform:scale(1); } }
+        @keyframes glowPulse { 0%,100% { opacity:.3; transform:scale(1); } 50% { opacity:.55; transform:scale(1.08); } }
+        @keyframes bounceArrow { 0%,100% { transform:translateY(0); } 50% { transform:translateY(8px); } }
+        @keyframes twinkle { 0%,100% { opacity:.1; } 50% { opacity:.65; } }
+        @keyframes ringSpin { to { transform:rotate(360deg); } }
+        @keyframes shimmer { 0% { background-position:-200% center; } 100% { background-position:200% center; } }
+        @keyframes fadeOut { to { opacity:0; transform:translateY(-10px); } }
+
+        .anim-fiu { animation: fadeInUp .9s ease forwards; }
+        .anim-si { animation: scaleIn 1.1s ease forwards; }
+        .anim-glow { animation: glowPulse 5s ease-in-out infinite; }
+        .anim-bounce { animation: bounceArrow 2s ease-in-out infinite; }
+        .d1{animation-delay:.15s;opacity:0} .d2{animation-delay:.3s;opacity:0} .d3{animation-delay:.45s;opacity:0}
+        .d4{animation-delay:.6s;opacity:0} .d5{animation-delay:.75s;opacity:0} .d6{animation-delay:.9s;opacity:0} .d7{animation-delay:1.05s;opacity:0}
+
+        /* ── Hero ── */
+        .hero-bg { background: radial-gradient(ellipse at 50% 40%, #0d1540 0%, #080c28 45%, #04061a 100%); }
+        .star { position:absolute; border-radius:50%; background:#fff; animation:twinkle var(--d) ease-in-out infinite; animation-delay:var(--dl); }
+        .portrait-ring { background: conic-gradient(from 0deg, #fbbf24, #d4a017, #fde68a, #fbbf24, #b8860b, #fcd34d, #fbbf24); animation: ringSpin 25s linear infinite; }
+        .gold-shimmer {
+            background: linear-gradient(90deg, #d4a017 0%, #fde68a 25%, #fbbf24 50%, #fde68a 75%, #d4a017 100%);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; animation: shimmer 4s linear infinite;
+        }
+
+        /* ── Components ── */
+        .section-grad { background: linear-gradient(to bottom, #fafafa, #fff, #f4f4f5); }
+        .gold-badge { background: linear-gradient(135deg, #d4a017, #b8860b); box-shadow: 0 4px 20px rgba(212,160,23,.4); }
+        .gold-btn { background: linear-gradient(135deg, #d4a017, #b8860b); box-shadow: 0 4px 15px rgba(212,160,23,.3); transition: all .2s; }
+        .gold-btn:hover { background: linear-gradient(135deg, #b8860b, #92690a); box-shadow: 0 6px 20px rgba(212,160,23,.45); transform: translateY(-1px); }
+        .blue-btn { background: linear-gradient(135deg, #2a3fb5, #1e2d8a); transition: all .2s; }
+        .blue-btn:hover { background: linear-gradient(135deg, #1e2d8a, #152060); }
+
+        .card { background: #fafafa; border: 1px solid #f4f4f5; border-radius: 1rem; padding: 2rem; transition: all .3s ease; }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgb(0 0 0/.08), 0 8px 10px -6px rgb(0 0 0/.06); border-color: #e4e4e7; }
+        .card-icon { width: 3rem; height: 3rem; border-radius: .75rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; flex-shrink: 0; }
+        .card-field { background: #fff; border: 1px solid #e4e4e7; border-radius: .75rem; padding: .75rem 1rem; }
+        .card-field-label { font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; color: #a1a1aa; margin-bottom: 2px; }
+        .card-field-value { font-size: .875rem; font-weight: 500; color: #18181b; }
+
+        .copy-btn { color: #a1a1aa; transition: color .15s; padding: 4px; flex-shrink: 0; cursor: pointer; background: none; border: none; }
+        .copy-btn:hover { color: #d4a017; }
+
+        /* ── Nav ── */
+        .nav-scrolled { background: rgba(255,255,255,.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid #e4e4e7 !important; }
+        .nav-scrolled .nl { color: #71717a !important; }
+        .nav-scrolled .nl:hover { color: #92690a !important; }
+        .nav-scrolled .nl-logo { color: #92690a !important; }
+        .nav-scrolled .nl-lang { background: #f4f4f5 !important; border-color: #fde68a !important; color: #92690a !important; }
+        .nav-scrolled .nl-ham { color: #92690a !important; }
+
+        .mobile-menu { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+        .mobile-menu.open { max-height: 300px; }
+
+        /* ── Image fallback ── */
+        .img-fallback { background: linear-gradient(135deg, #0d1540, #1e2d8a); }
+
+        /* ── Back to top ── */
+        #back-top { transition: all .3s ease; }
+        #back-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        #back-top.hide { opacity: 0; pointer-events: none; transform: translateY(10px); }
+
+        /* ── Toast ── */
+        .toast-anim { animation: fadeInUp .3s ease forwards; }
+        .toast-out { animation: fadeOut .3s ease forwards; }
+
+        /* ── Section divider ── */
+        .divider-gold { height: 1px; background: linear-gradient(to right, transparent, rgba(212,160,23,.3), transparent); }
+
+        /* ── Responsive image containers ── */
+        .img-cover { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body class="bg-white text-zinc-900">
+
+    <!-- ╔══════════════════════════════════════════╗ -->
+    <!-- ║              NAVBAR                       ║ -->
+    <!-- ╚══════════════════════════════════════════╝ -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center transition-all duration-300">
+        <div class="w-full max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between">
+            <a href="#hero" class="nl-logo text-gold-400 font-playfair text-lg md:text-xl font-semibold tracking-tight transition-colors duration-200">Zejut Vejesed</a>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="nl text-white/70 hover:text-gold-300 text-sm font-medium transition-colors duration-150" data-es="Acerca de" data-en="About">Acerca de</a>
+                <a href="#donate" class="nl text-white/70 hover:text-gold-300 text-sm font-medium transition-colors duration-150" data-es="Donar" data-en="Donate">Donar</a>
+                <a href="#contact" class="nl text-white/70 hover:text-gold-300 text-sm font-medium transition-colors duration-150" data-es="Contacto" data-en="Contact">Contacto</a>
+                <button onclick="toggleLang()" class="nl-lang flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-gold-500/30 text-gold-300 text-xs font-semibold uppercase tracking-widest px-4 py-2 rounded-full transition-all duration-150">
+                    <span class="iconify" data-icon="mdi:translate" data-width="14"></span>
+                    <span class="lang-lbl">EN</span>
+                </button>
+            </div>
+
+            <div class="flex md:hidden items-center gap-3">
+                <button onclick="toggleLang()" class="nl-lang flex items-center gap-1 bg-white/10 border border-gold-500/30 text-gold-300 text-xs font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full transition-all">
+                    <span class="iconify" data-icon="mdi:translate" data-width="14"></span>
+                    <span class="lang-lbl-m">EN</span>
+                </button>
+                <button onclick="toggleMenu()" class="nl-ham text-gold-400 p-1 transition-colors">
+                    <span class="iconify" data-icon="mdi:menu" data-width="26" id="ham-icon"></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mob-menu" class="mobile-menu absolute top-16 left-0 right-0 bg-navy-950/95 backdrop-blur-md border-t border-navy-700/50">
+            <div class="flex flex-col px-6 py-4 gap-1">
+                <a href="#about" onclick="closeMenu()" class="nl text-white/80 hover:text-gold-300 text-sm font-medium py-3 transition-colors" data-es="Acerca de" data-en="About">Acerca de</a>
+                <a href="#donate" onclick="closeMenu()" class="nl text-white/80 hover:text-gold-300 text-sm font-medium py-3 transition-colors" data-es="Donar" data-en="Donate">Donar</a>
+                <a href="#contact" onclick="closeMenu()" class="nl text-white/80 hover:text-gold-300 text-sm font-medium py-3 transition-colors" data-es="Contacto" data-en="Contact">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ╔══════════════════════════════════════════╗ -->
+    <!-- ║              HERO                         ║ -->
+    <!-- ╚══════════════════════════════════════════╝ -->
+    <section id="hero" class="hero-bg relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none" id="stars"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[55%] w-[400px] h-[400px] md:w-[600px] md:h-[600px] rounded-full anim-glow" style="background:radial-gradient(circle,rgba(212,160,23,.12) 0%,rgba(42,63,181,.05) 50%,transparent 70%)"></div>
+
+        <div class="relative z-10 flex flex-col items-center text-center px-5 max-w-4xl mx-auto w-full pt-24 pb-28 md:pt-0 md:pb-0">
+
+            <!-- Portrait -->
+            <div class="mb-8 md:mb-10 anim-si d1">
+                <div class="relative">
+                    <div class="absolute -inset-2 md:-inset-3 rounded-full portrait-ring opacity-50 blur-[1px]"></div>
+                    <div class="absolute -inset-2 md:-inset-3 rounded-full portrait-ring opacity-20 blur-[6px]"></div>
+                    <div class="relative w-44 h-44 sm:w-56 sm:h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden border-2 border-gold-500/30 shadow-2xl shadow-gold-500/10 img-fallback">
+                        <img src="https://z-cdn-media.chatglm.cn/files/a69b701f-bcd1-473a-8c06-6cd6b5c14a80.png?auth_key=1883718660-90a267e5a4874c979175cb09e4dcb7d6-0-ae361b56e682dccb54718df81bc3c8b4" alt="Aryeh Nathan" class="img-cover object-top" loading="eager">
+                    </div>
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-7 h-7 bg-navy-950 border-2 border-gold-500/60 rounded-full flex items-center justify-center">
+                        <span class="iconify text-gold-400" data-icon="mdi:star-four-points" data-width="12"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badge -->
+            <div class="anim-fiu d3 mb-5">
+                <div class="gold-badge inline-flex items-center gap-2 px-5 py-2 rounded-full">
+                    <span class="iconify text-white" data-icon="mdi:heart" data-width="15"></span>
+                    <span class="text-white text-xs font-bold uppercase tracking-[.18em]">Tzedaka</span>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <h1 class="anim-fiu d4 mb-3">
+                <span class="gold-shimmer font-playfair text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.05] tracking-tight block">ZEJUT VEJESED</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="anim-fiu d5 mb-2">
+                <span class="text-gold-200/60 text-lg sm:text-xl md:text-2xl font-light tracking-[.2em] uppercase">Aryeh Nathan</span>
+            </p>
+
+            <!-- Line -->
+            <div class="w-20 h-px bg-gradient-to-r from-transparent via-gold-500/50 to-transparent anim-fiu d6 mb-8"></div>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 anim-fiu d7">
+                <a href="#donate" class="gold-btn text-white text-sm font-medium px-8 py-3.5 rounded-full inline-flex items-center justify-center gap-2">
+                    <span class="iconify" data-icon="mdi:heart-outline" data-width="18"></span>
+                    <span data-es="Quiero Ayudar" data-en="I Want to Help">Quiero Ayudar</span>
+                </a>
+                <a href="#about" class="bg-white/5 hover:bg-white/10 border border-white/15 text-white/90 text-sm font-medium px-8 py-3.5 rounded-full transition-all duration-150 inline-flex items-center justify-center gap-2">
+                    <span data-es="Conocer Más" data-en="Learn More">Conocer Más</span>
+                    <span class="iconify" data-icon="mdi:arrow-down" data-width="16"></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 anim-bounce">
+            <span class="iconify text-gold-500/25" data-icon="mdi:chevron-down" data-width="26"></span>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-white to-transparent"></div>
+    </section>
+
+    <!-- ╔══════════════════════════════════════════╗ -->
+    <!-- ║              ABOUT                        ║ -->
+    <!-- ╚══════════════════════════════════════════╝ -->
+    <section id="about" class="section-grad py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+                <!-- Image -->
+                <div class="reveal relative max-w-md mx-auto lg:max-w-none">
+                    <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-xl img-fallback">
+                        <img src="https://z-cdn-media.chatglm.cn/files/aa7eeed1-3b7e-4368-9395-8c02c446dc4d.jpg?auth_key=1883728719-487bbbbca8fe4e0f83046c491b78d48d-0-0de73c2d945be492cd8cac33bc1634af" alt="Campaña Tzedaka — Aryeh Nathan" class="img-cover" loading="lazy">
+                    </div>
+                    <div class="absolute -bottom-3 -right-3 md:bottom-6 md:right-6 bg-navy-900 text-white px-5 py-3 rounded-xl shadow-lg">
+                        <p class="text-[11px] font-bold uppercase tracking-[.12em] text-gold-400" data-es="Campaña activa" data-en="Active campaign">Campaña activa</p>
+                    </div>
+                    <!-- Decorative corner -->
+                    <div class="absolute -top-3 -left-3 w-16 h-16 border-t-2 border-l-2 border-gold-400/30 rounded-tl-2xl pointer-events-none"></div>
+                </div>
+
+                <!-- Text -->
+                <div class="reveal">
+                    <p class="text-gold-600 text-xs font-semibold uppercase tracking-[.15em] mb-4" data-es="Su situación" data-en="His situation">Su situación</p>
+                    <h2 class="font-playfair text-3xl md:text-4xl font-semibold tracking-tight mb-6 text-zinc-900" data-es="Necesitamos tu ayuda" data-en="We need your help">Necesitamos tu ayuda</h2>
+
+                    <div class="space-y-4 text-zinc-600 text-sm md:text-base font-light leading-relaxed">
+                        <p data-es="A todos los amigos y exalumnos de Aryeh Nathan:" data-en="To all friends and alumni of Aryeh Nathan:">A todos los amigos y exalumnos de Aryeh Nathan:</p>
+                        <p data-es="Nuestro querido maestro se someterá a una cirugía de trasplante de médula ósea. Tras la intervención, tendrá un período de recuperación de aproximadamente 3 meses durante los cuales no podrá trabajar." data-en="Our beloved teacher will undergo bone marrow transplant surgery. After the procedure, he will have a recovery period of approximately 3 months during which he will be unable to work.">Nuestro querido maestro se someterá a una cirugía de trasplante de médula ósea. Tras la intervención, tendrá un período de recuperación de aproximadamente 3 meses durante los cuales no podrá trabajar.</p>
+                        <p data-es="Es por ello que necesitamos tu apoyo para garantizar sus necesidades básicas durante este tiempo tan delicado. Cualquier contribución, por pequeña que sea, será de gran ayuda." data-en="That is why we need your support to ensure his basic needs during this very delicate time. Any contribution, no matter how small, will be of great help.">Es por ello que necesitamos tu apoyo para garantizar sus necesidades básicas durante este tiempo tan delicado. Cualquier contribución, por pequeña que sea, será de gran ayuda.</p>
+                        <p class="text-zinc-900 font-medium" data-es="«Zejut Vejesed» — Una acción de bondad que cuenta con tu colaboración." data-en="\"Zejut Vejesed\" — An act of kindness that counts on your collaboration.">«Zejut Vejesed» — Una acción de bondad que cuenta con tu colaboración.</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 mt-8">
+                        <div class="bg-zinc-100 rounded-xl p-4 text-center">
+                            <span class="iconify text-navy-500 mx-auto mb-2" data-icon="mdi:medical-bag" data-width="26"></span>
+                            <p class="text-[11px] font-semibold text-zinc-900 leading-tight" data-es="Trasplante de médula" data-en="Bone marrow transplant">Trasplante de médula</p>
+                        </div>
+                        <div class="bg-zinc-100 rounded-xl p-4 text-center">
+                            <span class="iconify text-navy-500 mx-auto mb-2" data-icon="mdi:calendar-clock" data-width="26"></span>
+                            <p class="text-[11px] font-semibold text-zinc-900 leading-tight" data-es="3 meses de recuperación" data-en="3 months recovery">3 meses de recuperación</p>
+                        </div>
+                        <div class="bg-zinc-100 rounded-xl p-4 text-center">
+                            <span class="iconify text-navy-500 mx-auto mb-2" data-icon="mdi:account-group" data-width="26"></span>
+                            <p class="text-[11px] font-semibold text-zinc-900 leading-tight" data-es="Comunidad unida" data-en="United community">Comunidad unida</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="divider-gold max-w-xs mx-auto"></div>
+
+    <!-- ╔══════════════════════════════════════════╗ -->
+    <!-- ║              DONATE — Tzedaka             ║ -->
+    <!-- ╚══════════════════════════════════════════╝ -->
+    <section id="donate" class="py-20 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-6 reveal">
+                <div class="inline-flex items-center gap-3 mb-5">
+                    <div class="h-px w-10 bg-gold-400/40"></div>
+                    <div class="gold-badge px-4 py-1.5 rounded-full">
+                        <span class="text-white text-xs font-bold uppercase tracking-[.18em]">Tzedaka</span>
+                    </div>
+                    <div class="h-px w-10 bg-gold-400/40"></div>
+                </div>
+                <h2 class="font-playfair text-3xl md:text-4xl font-semibold tracking-tight mb-4 text-zinc-900" data-es="Cómo puedes contribuir" data-en="How you can contribute">Cómo puedes contribuir</h2>
+                <p class="text-zinc-500 text-sm md:text-base font-light leading-relaxed" data-es="Selecciona el método que te sea más cómodo. Cada aporte hace la diferencia." data-en="Choose the method that is most convenient for you. Every contribution makes a difference.">Selecciona el método que te sea más cómodo. Cada aporte hace la diferencia.</p>
+            </div>
+
+            <!-- Group: Israel -->
+            <div class="mb-10 reveal">
+                <p class="text-xs font-semibold uppercase tracking-[.12em] text-navy-500 mb-4 flex items-center gap-2">
+                    <span class="iconify" data-icon="mdi:map-marker" data-width="14"></span>
+                    <span data-es="Desde Israel" data-en="From Israel">Desde Israel</span>
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                    <!-- Bank Transfer -->
+                    <div class="card reveal">
+                        <div class="card-icon bg-gold-100"><span class="iconify text-gold-700" data-icon="mdi:bank" data-width="24"></span></div>
+                        <h3 class="text-base font-medium tracking-tight mb-1" data-es="Transferencia Bancaria" data-en="Bank Transfer">Transferencia Bancaria</h3>
+                        <p class="text-zinc-500 text-xs font-light mb-4" data-es="Deposita directamente:" data-en="Deposit directly:">Deposita directamente:</p>
+                        <div class="space-y-2">
+                            <div class="card-field"><p class="card-field-label" data-es="Banco" data-en="Bank">Banco</p><p class="card-field-value">Bank Mercantil</p></div>
+                            <div class="card-field flex items-center justify-between">
+                                <div><p class="card-field-label" data-es="Cuenta" data-en="Account">Cuenta</p><p class="card-field-value font-mono">7270-9067</p></div>
+                                <button onclick="copy('72709067',this)" class="copy-btn" title="Copiar"><span class="iconify" data-icon="mdi:content-copy" data-width="16"></span></button>
+                            </div>
+                            <div class="card-field"><p class="card-field-label" data-es="Titular" data-en="Holder">Titular</p><p class="card-field-value">FUNDACION BARELEV</p></div>
+                        </div>
+                    </div>
+
+                    <!-- BIT -->
+                    <div class="card reveal">
+                        <div class="card-icon bg-cyan-100"><span class="iconify text-cyan-600" data-icon="mdi:cellphone" data-width="24"></span></div>
+                        <h3 class="text-base font-medium tracking-tight mb-1">BIT</h3>
+                        <p class="text-zinc-500 text-xs font-light mb-4" data-es="Transferencia instantánea:" data-en="Instant transfer:">Transferencia instantánea:</p>
+                        <div class="card-field flex items-center justify-between">
+                            <div><p class="card-field-label" data-es="Número BIT" data-en="BIT number">Número BIT</p><p class="card-field-value font-mono">054 - 202 - 2750</p></div>
+                            <button onclick="copy('0542022750',this)" class="copy-btn" title="Copiar"><span class="iconify" data-icon="mdi:content-copy" data-width="16"></span></button>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp Israel -->
+                    <div class="card reveal">
+                        <div class="card-icon bg-green-100"><span class="iconify text-green-600" data-icon="mdi:whatsapp" data-width="24"></span></div>
+                        <h3 class="text-base font-medium tracking-tight mb-1">WhatsApp Israel</h3>
+                        <p class="text-zinc-500 text-xs font-light mb-4" data-es="Contáctanos:" data-en="Contact us:">Contáctanos:</p>
+                        <div class="card-field flex items-center justify-between">
+                            <div><p class="card-field-label">Israel</p><p class="card-field-value font-mono">+972 54 - 202 - 2750</p></div>
+                            <a href="https://wa.me/972542022750" target="_blank" rel="noopener" class="text-green-500 hover:text-green-600 transition-colors p-1 flex-shrink-0"><span class="iconify" data-icon="mdi:whatsapp" data-width="20"></span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group: Internacional -->
+            <div class="mb-10 reveal">
+                <p class="text-xs font-semibold uppercase tracking-[.12em] text-blue-500 mb-4 flex items-center gap-2">
+                    <span class="iconify" data-icon="mdi:earth" data-width="14"></span>
+                    <span data-es="Internacional" data-en="International">Internacional</span>
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                    <!-- PayPal 1 -->
+                    <div class="card reveal">
+                        <div class="card-icon bg-blue-100"><span class="iconify text-blue-600" data-icon="mdi:paypal" data-width="24"></span></div>
+                        <h3 class="text-base font-medium tracking-tight mb-1">PayPal</h3>
+                        <p class="text-zinc-500 text-xs font-light mb-4" data-es="Envía tu aporte:" data-en="Send your contribution:">Envía tu aporte:</p>
+                        <div class="card-field flex items-center justify-between mb-3">
+                            <div class="min-w-0"><p class="card-field-label" data-es="Email" data-en="Email">Email</p><p class="card-field-value truncate">mgovezensky@gmail.com</p></div>
+                            <button onclick="copy('mgovezensky@gmail.com',this)" class="copy-btn ml-2" title="Copiar"><span class="iconify" data-icon="mdi:content-copy" data-width="16"></span></button>
+                        </div>
+                        <a href="https://www.paypal.com/paypalme/mgovezensky" target="_blank" rel="noopener" class="w-full bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <span class="iconify" data-icon="mdi:paypal" data-width="18"></span>
+                            <span data-es="Donar con PayPal" data-en="Donate with PayPal">Donar con PayPal</span>
+                        </a>
+                    </div>
+
+                    <!-- PayPal 2 -->
+                    <div class="card reveal">
+                        <div class="card-icon bg-navy-100"><span class="iconify text-navy-600" data-icon="mdi:paypal" data-width="24"></span></div>
+                        <h3 class="text-base font-medium tracking-tight mb-1">PayPal</h3>
+                        <p class="text-zinc-500 text-xs font-light mb-4" data-es="Otra cuenta disponible:" data-en="Another account:">Otra cuenta disponible:</p>
+                        <div class="card-field flex items-center justify-between mb-3">
+                            <div class="min-w-0"><p class="card-field-label" data-es="Email" data-en="Email">Email</p><p class="card-field-value truncate">ikvazoom@gmail.com</p></div>
+                            <button onclick="copy('ikvazoom@gmail.com',this)" class="copy-btn ml-2" title="Copiar"><span class="iconify" data-icon="mdi:content-copy" data-width="16"></span></button>
+                        </div>
+                        <a href="https://www.paypal.com/paypalme/ikvazoom" target="_blank" rel="noopener" class="w-full blue-btn text-white text-sm font-medium py-2.5 rounded-xl flex items-center justify-center gap-2">
+                            <span class="iconify" data-icon="mdi:paypal" data-width="18"></span>
+                            <span data-es="Donar con PayPal" data-en="Donate with PayPal">Donar con PayPal</span>
+                        </a>
+                    </div>
+
+                    <!-- Caja de Caridad -->
+                    <div class="card reveal">
+                        <div class="card-icon bg-navy-100"><span class="iconify text-navy-600" data-icon="mdi:gift-outline" data-width="24"></span></div>
+                        <h3 class="text-base font-medium tracking-tight mb-1" data-es="Caja de Caridad Móvil" data-en="Mobile Charity Box">Caja de Caridad Móvil</h3>
+                        <p class="text-zinc-500 text-xs font-light mb-4" data-es="Recolección directa Tzedaka:" data-en="Direct Tzedaka collection:">Recolección directa Tzedaka:</p>
+                        <div class="card-field flex items-center gap-3">
+                            <div class="w-9 h-9 bg-gold-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-gold-600" data-icon="mdi:hand-heart" data-width="20"></span>
+                            </div>
+                            <div>
+                                <p class="card-field-label" data-es="Responsable" data-en="Coordinator">Responsable</p>
+                                <p class="card-field-value">Miriam Govezensky</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group: Colombia -->
+            <div class="reveal">
+                <p class="text-xs font-semibold uppercase tracking-[.12em] text-purple-500 mb-4 flex items-center gap-2">
+                    <span class="iconify" data-icon="mdi:map-marker" data-width="14"></span>
+                    <span>Colombia</span>
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-2xl">
+
+                    <!-- Nequi -->
+                    <div class="card reveal">
+                        <div class="card-icon bg-purple-100"><span class="iconify text-purple-600" data-icon="mdi:cellphone-nfc" data-width="24"></span></div>
+                        <h3 class="text-base font-medium tracking-tight mb-1">Nequi</h3>
+                        <p class="text-zinc-500 text-xs font-light mb-4" data-es="Envía tu aporte:" data-en="Send your contribution:">Envía tu aporte:</p>
+                        <div class="card-field flex items-center justify-between">
+                            <div><p class="card-field-label" data-es="Número Nequi" data-en="Nequi number">Número Nequi</p><p class="card-field-value font-mono">315 535 3009</p></div>
+                            <button onclick="copy('3155353009',this)" class="copy-btn ml-2" title="Copiar"><span class="iconify" data-icon="mdi:content-copy" data-width="16"></span></button>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp Colombia -->
+                    <div class="card reveal">
+                        <div class="card-icon bg-gold-100"><span class="iconify text-gold-700" data-icon="mdi:whatsapp" data-width="24"></span></div>
+                        <h3 class="text-base font-medium tracking-tight mb-1">WhatsApp Colombia</h3>
+                        <p class="text-zinc-500 text-xs font-light mb-4" data-es="Contáctanos:" data-en="Contact us:">Contáctanos:</p>
+                        <div class="card-field flex items-center justify-between">
+                            <div><p class="card-field-label">Colombia</p><p class="card-field-value font-mono">+57 315 535 3009</p></div>
+                            <a href="https://wa.me/573155353009" target="_blank" rel="noopener" class="text-green-500 hover:text-green-600 transition-colors p-1 flex-shrink-0"><span class="iconify" data-icon="mdi:whatsapp" data-width="20"></span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coordinator note -->
+            <div class="mt-12 reveal">
+                <div class="bg-navy-900 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+                    <div class="w-14 h-14 bg-gold-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <span class="iconify text-gold-400" data-icon="mdi:account-heart" data-width="28"></span>
+                    </div>
+                    <div>
+                        <p class="text-white font-medium text-sm mb-1" data-es="Coordinadora de la campaña" data-en="Campaign coordinator">Coordinadora de la campaña</p>
+                        <p class="text-gold-300 text-sm font-semibold mb-1">Miriam Govezensky</p>
+                        <p class="text-zinc-400 text-xs" data-es="Para cualquier consulta sobre los medios de donación, no dude en contactar." data-en="For any questions about donation methods, feel free to contact.">Para cualquier consulta sobre los medios de donación, no dude en contactar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ╔══════════════════════════════════════════╗ -->
+    <!-- ║              QUOTE                        ║ -->
+    <!-- ╚══════════════════════════════════════════╝ -->
+    <section class="relative py-20 md:py-28 overflow-hidden" style="background:linear-gradient(135deg,#0d1540 0%,#080c28 50%,#04061a 100%)">
+        <div class="absolute top-10 left-10 w-2 h-2 bg-gold-500/25 rounded-full"></div>
+        <div class="absolute top-20 right-20 w-1.5 h-1.5 bg-gold-400/15 rounded-full"></div>
+        <div class="absolute bottom-16 left-1/4 w-1 h-1 bg-blue-400/25 rounded-full"></div>
+        <div class="absolute bottom-10 right-1/3 w-2.5 h-2.5 bg-gold-500/10 rounded-full"></div>
+        <div class="max-w-4xl mx-auto px-5 md:px-8 text-center relative z-10 reveal">
+            <span class="iconify text-gold-500/50 mx-auto mb-6" data-icon="mdi:format-quote-open" data-width="48"></span>
+            <blockquote class="font-playfair text-2xl md:text-3xl lg:text-4xl font-medium leading-snug tracking-tight mb-6" style="color:#fde68a" data-es="«La caridad salva de la muerte, y es lo que aleja la oscuridad de la vida.»" data-en="\"Charity saves from death, and it is what removes darkness from life.\"">«La caridad salva de la muerte, y es lo que aleja la oscuridad de la vida.»</blockquote>
+            <p class="text-gold-400/35 text-sm uppercase tracking-widest" data-es="— Sabiduría judía" data-en="— Jewish wisdom">— Sabiduría judía</p>
+        </div>
+    </section>
+
+    <!-- ╔══════════════════════════════════════════╗ -->
+    <!-- ║              CONTACT                      ║ -->
+    <!-- ╚══════════════════════════════════════════╝ -->
+    <section id="contact" class="section-grad py-20 md:py-32">
+        <div class="max-w-4xl mx-auto px-5 md:px-8 text-center">
+            <p class="text-gold-600 text-xs font-semibold uppercase tracking-[.15em] mb-4" data-es="¿Tienes preguntas?" data-en="Any questions?">¿Tienes preguntas?</p>
+            <h2 class="font-playfair text-3xl md:text-4xl font-semibold tracking-tight mb-4 text-zinc-900" data-es="Escríbenos directamente" data-en="Write to us directly">Escríbenos directamente</h2>
+            <p class="text-zinc-500 text-sm md:text-base font-light leading-relaxed mb-10" data-es="Estamos disponibles para cualquier consulta sobre la campaña o formas de colaboración." data-en="We are available for any questions about the campaign or ways to collaborate.">Estamos disponibles para cualquier consulta sobre la campaña o formas de colaboración.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <a href="tel:+972542022750" class="card flex items-center gap-4 text-left reveal !p-5">
+                    <div class="card-icon !mb-0 !w-11 !h-11 bg-navy-100"><span class="iconify text-navy-600" data-icon="mdi:phone" data-width="20"></span></div>
+                    <div class="min-w-0">
+                        <p class="card-field-label" data-es="Teléfono Israel" data-en="Phone Israel">Teléfono Israel</p>
+                        <p class="text-sm font-medium text-zinc-900">+972 54 - 202 - 2750</p>
+                    </div>
+                </a>
+                <a href="tel:+573155353009" class="card flex items-center gap-4 text-left reveal !p-5">
+                    <div class="card-icon !mb-0 !w-11 !h-11 bg-gold-100"><span class="iconify text-gold-700" data-icon="mdi:phone" data-width="20"></span></div>
+                    <div class="min-w-0">
+                        <p class="card-field-label" data-es="Teléfono Colombia" data-en="Phone Colombia">Teléfono Colombia</p>
+                        <p class="text-sm font-medium text-zinc-900">+57 315 535 3009</p>
+                    </div>
+                </a>
+                <a href="mailto:mgovezensky@gmail.com" class="card flex items-center gap-4 text-left reveal !p-5">
+                    <div class="card-icon !mb-0 !w-11 !h-11 bg-blue-100"><span class="iconify text-blue-600" data-icon="mdi:email-outline" data-width="20"></span></div>
+                    <div class="min-w-0">
+                        <p class="card-field-label" data-es="Correo" data-en="Email">Correo</p>
+                        <p class="text-sm font-medium text-zinc-900 truncate">mgovezensky@gmail.com</p>
+                    </div>
+                </a>
+                <a href="mailto:tikvazoom@gmail.com" class="card flex items-center gap-4 text-left reveal !p-5">
+                    <div class="card-icon !mb-0 !w-11 !h-11 bg-navy-100"><span class="iconify text-navy-600" data-icon="mdi:email-outline" data-width="20"></span></div>
+                    <div class="min-w-0">
+                        <p class="card-field-label" data-es="Correo" data-en="Email">Correo</p>
+                        <p class="text-sm font-medium text-zinc-900 truncate">tikvazoom@gmail.com</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ╔══════════════════════════════════════════╗ -->
+    <!-- ║              FOOTER                       ║ -->
+    <!-- ╚══════════════════════════════════════════╝ -->
+    <footer class="py-12 md:py-16" style="background:linear-gradient(135deg,#080c28,#04061a)">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <p class="text-gold-400 font-playfair text-lg font-semibold mb-1">Zejut Vejesed</p>
+                    <p class="text-zinc-500 text-xs" data-es="Una acción de amor — Aryeh Nathan" data-en="An act of love — Aryeh Nathan">Una acción de amor — Aryeh Nathan</p>
+                </div>
+                <div class="flex items-center gap-5">
+                    <a href="https://wa.me/972542022750" target="_blank" rel="noopener" class="text-zinc-600 hover:text-gold-400 transition-colors" aria-label="WhatsApp Israel"><span class="iconify" data-icon="mdi:whatsapp" data-width="20"></span></a>
+                    <a href="https://wa.me/573155353009" target="_blank" rel="noopener" class="text-zinc-600 hover:text-gold-400 transition-colors" aria-label="WhatsApp Colombia"><span class="iconify" data-icon="mdi:whatsapp" data-width="20"></span></a>
+                    <a href="mailto:mgovezensky@gmail.com" class="text-zinc-600 hover:text-gold-400 transition-colors" aria-label="Email"><span class="iconify" data-icon="mdi:email-outline" data-width="20"></span></a>
+                    <a href="mailto:tikvazoom@gmail.com" class="text-zinc-600 hover:text-gold-400 transition-colors" aria-label="Email"><span class="iconify" data-icon="mdi:email-outline" data-width="20"></span></a>
+                    <a href="https://www.paypal.com/paypalme/mgovezensky" target="_blank" rel="noopener" class="text-zinc-600 hover:text-gold-400 transition-colors" aria-label="PayPal"><span class="iconify" data-icon="mdi:paypal" data-width="20"></span></a>
+                </div>
+            </div>
+            <div class="border-t border-zinc-800/40 mt-8 pt-8 text-center">
+                <p class="text-zinc-700 text-xs" data-es="Sitio web informativo. Todos los aportes son voluntarios y van directamente destinados al apoyo de Aryeh Nathan." data-en="Informational website. All contributions are voluntary and go directly to support Aryeh Nathan.">Sitio web informativo. Todos los aportes son voluntarios y van directamente destinados al apoyo de Aryeh Nathan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ╔══════════════════════════════════════════╗ -->
+    <!-- ║         BACK TO TOP + TOAST              ║ -->
+    <!-- ╚══════════════════════════════════════════╝ -->
+    <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="hide fixed bottom-6 right-6 z-40 w-11 h-11 bg-navy-900/90 hover:bg-navy-800 border border-gold-500/20 text-gold-400 rounded-full flex items-center justify-center shadow-lg backdrop-blur-sm transition-all" aria-label="Volver arriba">
+        <span class="iconify" data-icon="mdi:chevron-up" data-width="22"></span>
+    </button>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none">
+        <div id="toast-inner" class="toast-anim bg-navy-900 text-white text-sm font-medium px-5 py-3 rounded-full shadow-xl flex items-center gap-2 border border-gold-500/20">
+            <span class="iconify text-gold-400" data-icon="mdi:check-circle" data-width="18"></span>
+            <span id="toast-msg" data-es="¡Copiado!" data-en="Copied!">¡Copiado!</span>
+        </div>
+    </div>
+
+    <!-- ╔══════════════════════════════════════════╗ -->
+    <!-- ║              JAVASCRIPT                   ║ -->
+    <!-- ╚══════════════════════════════════════════╝ -->
+    <script>
+    (function(){
+
+        /* ── Stars ── */
+        const sc = document.getElementById('stars');
+        for(let i=0;i<60;i++){
+            const s=document.createElement('div'); s.className='star';
+            s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;--d:${3+Math.random()*5}s;--dl:${Math.random()*6}s`;
+            if(Math.random()>.75) s.style.background='#fbbf24';
+            sc.appendChild(s);
+        }
+
+        /* ── Language ── */
+        let lang='es';
+        window.toggleLang=function(){ lang=lang==='es'?'en':'es'; applyLang(); };
+        function applyLang(){
+            const l=lang==='es'?'EN':'ES';
+            document.querySelectorAll('.lang-lbl,.lang-lbl-m').forEach(e=>e.textContent=l);
+            document.documentElement.lang=lang;
+            document.querySelectorAll('[data-es][data-en]').forEach(el=>{
+                const t=el.getAttribute('data-'+lang); if(t) el.textContent=t;
+            });
+        }
+
+        /* ── Clipboard ── */
+        window.copy=function(text,btn){
+            const doCopy=()=>{
+                showToast();
+                const ic=btn.querySelector('.iconify');
+                if(ic){ ic.setAttribute('data-icon','mdi:check'); ic.style.color='#d4a017';
+                    setTimeout(()=>{ ic.setAttribute('data-icon','mdi:content-copy'); ic.style.color=''; },1200);
+                }
+            };
+            if(navigator.clipboard) navigator.clipboard.writeText(text).then(doCopy).catch(fallback);
+            else fallback();
+            function fallback(){
+                const t=document.createElement('textarea'); t.value=text; t.style.cssText='position:fixed;left:-9999px';
+                document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); doCopy();
+            }
+        };
+
+        let tt;
+        function showToast(){
+            const t=document.getElementById('toast'), inner=document.getElementById('toast-inner');
+            t.classList.remove('hidden'); inner.className='toast-anim bg-navy-900 text-white text-sm font-medium px-5 py-3 rounded-full shadow-xl flex items-center gap-2 border border-gold-500/20';
+            clearTimeout(tt);
+            tt=setTimeout(()=>{ inner.classList.add('toast-out'); setTimeout(()=>t.classList.add('hidden'),300); },2000);
+        }
+
+        /* ── Mobile Menu ── */
+        let mo=false;
+        window.toggleMenu=function(){ mo=!mo; document.getElementById('mob-menu').classList.toggle('open',mo); document.getElementById('ham-icon').setAttribute('data-icon',mo?'mdi:close':'mdi:menu'); };
+        window.closeMenu=function(){ mo=false; document.getElementById('mob-menu').classList.remove('open'); document.getElementById('ham-icon').setAttribute('data-icon','mdi:menu'); };
+
+        /* ── Navbar scroll ── */
+        const nav=document.getElementById('navbar'), btt=document.getElementById('back-top');
+        window.addEventListener('scroll',()=>{
+            const s=window.scrollY;
+            nav.classList.toggle('nav-scrolled', s>80);
+            btt.classList.toggle('show', s>600);
+            btt.classList.toggle('hide', s<=600);
+        },{passive:true});
+
+        /* ── Scroll Reveal ── */
+        const obs=new IntersectionObserver(entries=>{
+            entries.forEach(e=>{
+                if(e.isIntersecting){
+                    e.target.style.opacity='1'; e.target.style.transform='translateY(0)';
+                    obs.unobserve(e.target);
+                }
+            });
+        },{threshold:.08, rootMargin:'0px 0px -40px 0px'});
+
+        document.querySelectorAll('.reveal').forEach((el,i)=>{
+            el.style.opacity='0'; el.style.transform='translateY(20px)';
+            el.style.transition=`opacity .7s ease ${i*.04}s, transform .7s ease ${i*.04}s`;
+            obs.observe(el);
+        });
+
+    })();
+    </script>
+</body>
+</html>
